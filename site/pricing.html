@@ -291,7 +291,8 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: 
         </div>
         <div class="contact">
           <img class="logo" src="img/logo.webp" alt="Salty's Beach House Baja logo: Life on the Beach, El Pescadero, BCS" width="800" height="464">
-          <div class="row"><span class="k">Email</span><a class="v" href="mailto:tropic.aldo@yahoo.com?subject=Dates%20at%20Salty%27s%20Beach%20House">tropic.aldo@yahoo.com</a></div>
+          <div class="row"><span class="k">Email</span><a class="v" id="email" href="mailto:tropic.aldo@yahoo.com?subject=Dates%20at%20Salty%27s%20Beach%20House">tropic.aldo@yahoo.com</a></div>
+          <div class="actions"><a class="copy" href="mailto:tropic.aldo@yahoo.com?subject=Dates%20at%20Salty%27s%20Beach%20House">Send an email</a><button class="copy" id="copyBtn" type="button">Copy email</button></div>
           <div class="row"><span class="k">Phone / text</span><a class="v" href="tel:+14062180082">+1 406-218-0082</a></div>
           <div class="actions"><a class="copy" href="sms:+14062180082">Send a text</a></div>
         </div>
@@ -307,6 +308,14 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: 
   </div>
 </footer>
 <script>
+document.getElementById('copyBtn').addEventListener('click', function () {
+  var btn = this, text = document.getElementById('email').textContent;
+  function done(msg) { btn.textContent = msg; setTimeout(function () { btn.textContent = 'Copy email'; }, 1800); }
+  function fallback() { var r = document.createRange(); r.selectNodeContents(document.getElementById('email')); var s = getSelection(); s.removeAllRanges(); s.addRange(r); done('Selected, press copy'); }
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { done('Copied'); }, fallback);
+  else fallback();
+});
+
 (function () {
   var m = document.querySelector('.menu');
   if (!m) return;
